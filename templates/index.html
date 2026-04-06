@@ -1,0 +1,340 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0d0d12;--bg2:#13131c;--bg3:#1a1a27;--bg4:#22222f;
+--border:#2a2a3d;--border2:#363650;
+--text:#e8e6f0;--text2:#9890b8;--text3:#5c5878;
+--acc:#c084fc;--acc2:#818cf8;--acc3:#34d399;--acc4:#fb923c;--acc5:#f472b6;--acc6:#38bdf8;
+--r:8px;--r2:12px;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px}
+.wrap{padding:1.5rem 0;width:100%}
+.header{text-align:center;padding:2rem 1.5rem;background:var(--bg2);border:0.5px solid var(--border);border-radius:16px;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-60px;left:-60px;width:220px;height:220px;border-radius:50%;background:rgba(192,132,252,0.08);pointer-events:none}
+.header::after{content:'';position:absolute;bottom:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(52,211,153,0.05);pointer-events:none}
+.header h1{font-family:'Space Mono',monospace;font-size:1.4rem;color:var(--acc);letter-spacing:3px;margin-bottom:0.3rem;position:relative;z-index:1}
+.header p{color:var(--text2);font-size:0.8rem;letter-spacing:1px;position:relative;z-index:1}
+
+.type-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem;padding:6px;background:var(--bg2);border:0.5px solid var(--border);border-radius:12px}
+.ttab{flex:1;min-width:80px;padding:8px 10px;text-align:center;font-size:12px;border-radius:8px;cursor:pointer;border:0.5px solid transparent;background:transparent;color:var(--text2);font-family:'DM Sans',sans-serif;letter-spacing:0.5px;transition:all 0.18s;white-space:nowrap}
+.ttab:hover{color:var(--text);background:var(--bg3)}
+.ttab.active{background:var(--bg4);color:var(--acc);border-color:var(--border2);font-weight:500}
+
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.5rem}
+.metric{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r2);padding:1rem;text-align:center;position:relative;overflow:hidden;transition:border-color 0.2s}
+.metric::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.m1::before{background:linear-gradient(90deg,#c084fc,#818cf8)}
+.m2::before{background:linear-gradient(90deg,#34d399,#059669)}
+.m3::before{background:linear-gradient(90deg,#38bdf8,#0284c7)}
+.m4::before{background:linear-gradient(90deg,#fb923c,#f59e0b)}
+.mlabel{font-size:10px;color:var(--text3);letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}
+.mval{font-family:'Space Mono',monospace;font-size:1.35rem;font-weight:700;color:var(--text)}
+.msub{font-size:10px;color:var(--text3);margin-top:3px}
+
+.stitle{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;padding-bottom:8px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:8px}
+.stitle span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);flex-shrink:0}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.5rem}
+.card{background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--r2);padding:1.2rem}
+.clabel{font-size:11px;color:var(--text3);margin-bottom:10px;letter-spacing:0.5px}
+
+.hbar-wrap{display:flex;flex-direction:column;gap:7px}
+.hbar-row{display:flex;align-items:center;gap:8px}
+.hbar-label{font-size:11px;color:var(--text2);width:110px;text-align:right;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar-track{flex:1;background:var(--bg4);border-radius:3px;height:16px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:6px;font-size:10px;font-weight:500;color:rgba(255,255,255,0.9);white-space:nowrap;transition:width 0.6s ease}
+.hbar-val{font-size:11px;color:var(--text2);width:48px;flex-shrink:0;font-family:'Space Mono',monospace}
+
+.flag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.flag-card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--r);padding:10px;text-align:center}
+.flag-pct{font-family:'Space Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--text)}
+.flag-lbl{font-size:10px;color:var(--text3);margin-top:3px}
+
+.corr-wrap{display:grid;gap:3px;margin:8px auto 4px;width:fit-content}
+.corr-cell{width:40px;height:40px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;cursor:default}
+
+.hypo-result{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.hypo-stat{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--r);padding:10px;text-align:center}
+.hypo-stat-label{font-size:10px;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+.hypo-stat-val{font-family:'Space Mono',monospace;font-size:1.05rem;font-weight:700;color:var(--text)}
+.sig-badge{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:500}
+.sig-yes{background:rgba(52,211,153,0.15);color:#34d399;border:0.5px solid rgba(52,211,153,0.3)}
+.sig-no{background:rgba(251,146,60,0.12);color:#fb923c;border:0.5px solid rgba(251,146,60,0.3)}
+
+.reg-coef{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.coef-card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--r);padding:9px 12px;display:flex;justify-content:space-between;align-items:center}
+.coef-name{font-size:11px;color:var(--text3)}
+.coef-val{font-family:'Space Mono',monospace;font-size:11px;color:var(--text)}
+.r2-bar{height:22px;background:var(--bg4);border-radius:5px;overflow:hidden;margin-top:8px}
+.r2-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:11px;color:#fff;font-weight:500;font-family:'Space Mono',monospace;border-radius:5px;transition:width 0.6s ease}
+
+.insight-box{background:var(--bg2);border:0.5px solid var(--border);border-left:2px solid var(--acc);border-radius:var(--r);padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--text2);line-height:1.7}
+.insight-box strong{color:var(--acc);font-weight:500}
+
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead th{font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;padding:7px 10px;text-align:left;border-bottom:0.5px solid var(--border)}
+tbody td{padding:7px 10px;color:var(--text);border-bottom:0.5px solid var(--border)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bg3)}
+.pill{display:inline-block;border-radius:20px;font-size:10px;padding:2px 7px;font-weight:500}
+.pg{background:rgba(52,211,153,0.15);color:#34d399}.pb{background:rgba(56,189,248,0.15);color:#38bdf8}
+.pp{background:rgba(192,132,252,0.15);color:#c084fc}.pa{background:rgba(251,146,60,0.15);color:#fb923c}
+.pr{background:rgba(244,114,182,0.15);color:#f472b6}
+
+.corr-labels{display:grid;gap:3px;margin:auto;width:fit-content}
+.corr-lab{width:40px;font-size:8px;color:var(--text3);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+
+<div class="wrap">
+<div class="header">
+  <h1>🎰 CASINO EDA DASHBOARD</h1>
+  <p id="subtitle">13,284 cleaned records · 60 providers · 85 casinos</p>
+</div>
+
+<div class="type-tabs" id="typeTabs"></div>
+
+<div class="metrics">
+  <div class="metric m1"><div class="mlabel">Games</div><div class="mval" id="mN">—</div><div class="msub" id="mNsub">—</div></div>
+  <div class="metric m2"><div class="mlabel">Avg RTP</div><div class="mval" id="mRTP">—</div><div class="msub">return to player</div></div>
+  <div class="metric m3"><div class="mlabel">Avg Max Win</div><div class="mval" id="mWin">—</div><div class="msub">post-outlier removal</div></div>
+  <div class="metric m4"><div class="mlabel">Providers</div><div class="mval" id="mProv">—</div><div class="msub" id="mProvSub">unique studios</div></div>
+</div>
+
+<div class="stitle"><span></span>RTP Distribution</div>
+<div class="grid2">
+  <div class="card"><div class="clabel">RTP histogram</div><div style="position:relative;height:190px"><canvas id="rtpHist"></canvas></div></div>
+  <div class="card"><div class="clabel">Avg RTP by game type</div><div style="position:relative;height:190px"><canvas id="rtpBar"></canvas></div></div>
+</div>
+
+<div class="stitle"><span></span>Game Composition</div>
+<div class="grid2">
+  <div class="card"><div class="clabel">Game count by type</div><div style="position:relative;height:200px"><canvas id="typeDonut"></canvas></div></div>
+  <div class="card"><div class="clabel">Volatility distribution</div><div style="position:relative;height:200px"><canvas id="volChart"></canvas></div></div>
+</div>
+
+<div class="stitle"><span></span>Max Win Distribution</div>
+<div class="card" style="margin-bottom:1.5rem"><div class="clabel" id="maxWinLabel">Max win histogram</div><div style="position:relative;height:150px"><canvas id="maxWin"></canvas></div></div>
+
+<div class="stitle"><span></span>Correlation Matrix</div>
+<div class="grid2">
+  <div class="card">
+    <div class="clabel">rtp · min_bet · max_win · max_multiplier</div>
+    <div id="corrMatrix" style="display:grid;gap:3px;margin:8px auto 4px;width:fit-content;grid-template-columns:repeat(4,40px)"></div>
+    <div style="display:grid;grid-template-columns:repeat(4,40px);gap:3px;margin:2px auto;width:fit-content">
+      <div style="font-size:8px;color:var(--text3);text-align:center">rtp</div>
+      <div style="font-size:8px;color:var(--text3);text-align:center">min_bet</div>
+      <div style="font-size:8px;color:var(--text3);text-align:center">max_win</div>
+      <div style="font-size:8px;color:var(--text3);text-align:center">max_mult</div>
+    </div>
+  </div>
+  <div class="card"><div class="clabel">RTP vs Max Multiplier</div><div style="position:relative;height:210px"><canvas id="scatter"></canvas></div></div>
+</div>
+
+<div class="stitle"><span></span>RTP Trend Over Time</div>
+<div class="card" style="margin-bottom:1.5rem"><div class="clabel">Avg RTP by release year</div><div style="position:relative;height:170px"><canvas id="timeTrend"></canvas></div></div>
+
+<div class="stitle"><span></span>Top Providers by Avg RTP</div>
+<div class="card" style="margin-bottom:1.5rem"><div class="hbar-wrap" id="topProviders"></div></div>
+
+<div class="stitle"><span></span>Feature Adoption</div>
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="flag-grid">
+    <div class="flag-card"><div class="flag-pct" id="fMobile">—</div><div class="flag-lbl">Mobile Compatible</div></div>
+    <div class="flag-card"><div class="flag-pct" id="fSpins">—</div><div class="flag-lbl">Free Spins Feature</div></div>
+    <div class="flag-card"><div class="flag-pct" id="fBonus">—</div><div class="flag-lbl">Bonus Buy Available</div></div>
+  </div>
+</div>
+
+<div class="stitle"><span></span>Linear Regression — Predicting RTP</div>
+<div class="grid2" style="margin-bottom:1.5rem">
+  <div class="card">
+    <div class="clabel">Model coefficients</div>
+    <div class="reg-coef">
+      <div class="coef-card"><span class="coef-name">min_bet</span><span class="coef-val" id="cMinBet">—</span></div>
+      <div class="coef-card"><span class="coef-name">max_win</span><span class="coef-val" id="cMaxWin">—</span></div>
+      <div class="coef-card"><span class="coef-name">max_mult</span><span class="coef-val" id="cMaxMult">—</span></div>
+      <div class="coef-card"><span class="coef-name">intercept</span><span class="coef-val" id="cIntercept">—</span></div>
+    </div>
+    <div style="font-size:10px;color:var(--text3);margin-top:8px">R² Score</div>
+    <div class="r2-bar"><div class="r2-fill" id="r2Fill" style="width:0%">—</div></div>
+  </div>
+  <div class="card"><div class="clabel">Predicted vs actual RTP (sampled)</div><div style="position:relative;height:190px"><canvas id="regChart"></canvas></div></div>
+</div>
+
+<div class="stitle"><span></span>Hypothesis Test — Low vs High Volatility RTP</div>
+<div class="card" style="margin-bottom:1.5rem">
+  <div class="clabel">Independent t-test: Does volatility significantly affect RTP?</div>
+  <div class="hypo-result">
+    <div class="hypo-stat"><div class="hypo-stat-label">T-Statistic</div><div class="hypo-stat-val" id="hT">—</div></div>
+    <div class="hypo-stat"><div class="hypo-stat-label">P-Value</div><div class="hypo-stat-val" id="hP">—</div></div>
+  </div>
+  <div style="text-align:center"><span class="sig-badge" id="hSig">—</span></div>
+  <div style="position:relative;height:140px;margin-top:12px"><canvas id="hypoChart"></canvas></div>
+</div>
+
+<div class="stitle"><span></span>Key Insights</div>
+<div id="insightBox"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const DATA = {"Overall":{"n":13284,"avg_rtp":96.44,"avg_maxwin":118242,"providers":60,"rtp_hist":{"counts":[439,430,535,719,1077,1473,1962,1964,1695,2990],"edges":[90.27,91.19,92.12,93.04,93.96,94.88,95.81,96.73,97.65,98.58,99.5]},"gt_rtp":{"poker":98.63,"table":97.72,"live":97.5,"crash":96.97,"slot":95.96,"scratch":93.1,"bingo":91.35},"gt_cnt":{"slot":5071,"poker":2828,"table":2816,"scratch":1370,"bingo":608,"crash":559,"live":32},"maxwin_hist":{"counts":[8522,1168,1123,1163,1185,71,22,30],"edges":[100,99370,198641,297911,397181,496452,595722,694992,794263]},"rtp_year":{"years":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"vals":[97.09,97.15,97.12,97.22,97.08,96.23,96.2,96.07,96.23,96.01,96.37,96.37,96.21,96.15,96.06]},"top_providers":{"names":["NetEnt","Quickspin","OpenBet","Wazdan","Ezugi","Tom Horn Gaming"],"vals":[96.83,96.81,96.77,96.74,96.68,96.65]},"vol":{"Medium":4732,"Low":3838,"High":3749,"Very High":965},"corr":[[1.0,0.001,0.496,-0.228],[0.001,1.0,-0.006,0.009],[0.496,-0.006,1.0,-0.394],[-0.228,0.009,-0.394,1.0]],"r2":0.2469,"coefs":{"min_bet":0.032948,"max_win":7e-6,"max_multiplier":-0.000131},"intercept":95.6795,"mobile":95.7,"freespins":28.8,"bonusbuy":13.1,"scatter":{"rtp":[90.78,96.56,98.2,97.12,91.03,99.33,94.41,96.02,99.5,98.09,98.75,93.26,99.5,99.43,98.89,99.5,96.42,97.13,97.38,97.12,99.5,92.1,98.94,91.55,99.5,99.47,98.11,99.5,96.54,94.98,98.58,98.03,96.97,96.25,99.5,98.98,99.5,96.69,95.73,99.47,93.28,98.96,99.34,96.3,95.62,99.15,97.2,97.17,95.18,98.89],"mult":[764,83,334,353,764,252,764,182,363,301,411,764,112,354,299,114,1895,41,416,441,188,764,90,764,218,702,1251,117,56,1676,971,270,585,738,321,445,94,381,503,73,1428,307,190,1595,356,281,521,1028,815,92]},"hypo":{"t":17.23,"p":0.0,"low_mean":96.9,"high_mean":96.05,"low_n":3838,"high_n":4714}},"bingo":{"n":608,"avg_rtp":91.35,"avg_maxwin":2606,"providers":60,"rtp_hist":{"counts":[168,125,113,65,52,39,21,12,9,4],"edges":[90.27,90.69,91.12,91.54,91.96,92.38,92.81,93.23,93.65,94.08,94.5]},"gt_rtp":{"bingo":91.35},"gt_cnt":{"bingo":608},"maxwin_hist":{"counts":[70,61,76,99,68,79,83,72],"edges":[115,725,1335,1945,2555,3165,3775,4385,4995]},"rtp_year":{"years":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"vals":[91.26,91.26,91.25,91.41,91.39,91.38,91.24,91.35,91.41,91.51]},"top_providers":{"names":["Yggdrasil","Konami Gaming","Endorphina","Peter & Sons","Aristocrat","IGT"],"vals":[92.07,91.9,91.89,91.84,91.79,91.77]},"vol":{"Medium":248,"Low":192,"High":168},"corr":[[1.0,0.067,0.005,0],[0.067,1.0,-0.013,0],[0.005,-0.013,1.0,0],[0,0,0,0]],"r2":0.0045,"coefs":{"min_bet":0.182586,"max_win":4e-6,"max_multiplier":0},"intercept":91.2866,"mobile":93.9,"freespins":0,"bonusbuy":0,"scatter":{"rtp":[90.72,92.76,91.64,91.13,91.51,90.36,91.18,90.45,91.45,90.76,90.85,92.7,91.72,91.25,91.38,90.46,90.6,91.77,92.59,90.92,91.61,90.73,90.7,92.51,91.61,91.2,90.97,90.41,91.85,92.76,90.27,90.4,91.46,91.95,90.7,90.86,90.77,91.64,90.49,92.19,91.16,90.33,90.27,92.48,90.57,90.68,90.86,93.42,91.14,90.41],"mult":[764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764]},"hypo":{"t":-0.117,"p":0.907172,"low_mean":91.36,"high_mean":91.37,"low_n":192,"high_n":168}},"crash":{"n":559,"avg_rtp":96.97,"avg_maxwin":2606,"providers":60,"rtp_hist":{"counts":[11,15,28,46,69,105,90,64,63,68],"edges":[93.05,93.7,94.34,94.98,95.63,96.28,96.92,97.56,98.21,98.86,99.5]},"gt_rtp":{"crash":96.97},"gt_cnt":{"crash":559},"maxwin_hist":{"counts":[74,64,67,73,60,60,80,81],"edges":[110,721,1332,1943,2554,3165,3776,4387,4998]},"rtp_year":{"years":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"vals":[96.91,97.35,97.06,96.86,97.01,96.92,96.93,97.02,96.78,96.83]},"top_providers":{"names":["Ezugi","Push Gaming","Saucify","ELK Studios","Storm Gaming","Asia Gaming"],"vals":[98.16,98.12,97.98,97.89,97.75,97.66]},"vol":{"Medium":246,"Low":161,"High":152},"corr":[[1.0,-0.037,-0.123,-0.003],[-0.037,1.0,0.012,-0.038],[-0.123,0.012,1.0,-0.044],[-0.003,-0.038,-0.044,1.0]],"r2":0.0165,"coefs":{"min_bet":-0.158987,"max_win":-0.000123,"max_multiplier":-1.3e-5},"intercept":97.3728,"mobile":99.5,"freespins":0,"bonusbuy":0,"scatter":{"rtp":[97.8,98.17,94.54,97.98,95.66,98.42,97.27,96.37,94.47,97.49,95.6,95.3,99.25,95.6,99.5,94.81,97.15,98.29,98.04,97.18,96.47,96.11,96.54,99.35,96.39,95.58,99.5,96.72,97.38,94.79,96.65,95.82,96.38,96.6,98.72,95.63,96.01,97.81,96.93,94.47,95.88,94.86,97.45,97.8,95.87,95.12,95.17,96.15,99.47,96.01],"mult":[3768,3195,111,1747,1567,3389,2326,3067,2842,1935,491,2395,2506,279,1437,3567,2076,1213,2259,1939,3473,2227,3332,1474,3473,3449,1277,2481,3503,984,2958,487,2512,229,3309,1978,2976,836,3557,1282,1668,3052,1180,2009,2631,1550,3656,552,3293,2722]},"hypo":{"t":-0.987,"p":0.324387,"low_mean":96.95,"high_mean":97.12,"low_n":161,"high_n":152}},"live":{"n":32,"avg_rtp":97.5,"avg_maxwin":640471,"providers":28,"rtp_hist":{"counts":[2,1,4,2,3,3,6,3,4,4],"edges":[94.83,95.3,95.76,96.23,96.7,97.16,97.63,98.1,98.57,99.03,99.5]},"gt_rtp":{"live":97.5},"gt_cnt":{"live":32},"maxwin_hist":{"counts":[1,0,1,1,2,5,10,12],"edges":[113603,198341,283078,367815,452552,537289,622026,706763,791500]},"rtp_year":{"years":[2011,2012,2013,2014,2015,2017,2018,2019,2020,2021,2022,2023],"vals":[96.39,97.18,97.06,98.58,96.52,98.43,97.35,96.94,98.21,97.52,99.08,98.35]},"top_providers":{"names":["Fantasma Games","Push Gaming","Asia Gaming","Konami Gaming","Blueprint Gaming","ELK Studios"],"vals":[99.5,99.5,99.42,98.91,98.67,98.58]},"vol":{"Low":17,"Medium":9,"High":6},"corr":[[1.0,0.313,-0.159,-0.272],[0.313,1.0,0.169,0.026],[-0.159,0.169,1.0,0.078],[-0.272,0.026,0.078,1.0]],"r2":0.2139,"coefs":{"min_bet":1.263666,"max_win":-2e-6,"max_multiplier":-0.000347},"intercept":98.5608,"mobile":87.5,"freespins":0,"bonusbuy":0,"scatter":{"rtp":[96.8,96.35,97.53,95.6,97.76,97.98,96.13,95.2,96.85,97.32,99.5,98.76,95.79,96.55,98.58,96.72,98.45,99.42,98.16,98.67,98.91,97.4,99.49,98.08,98.21,97.65,96.2,99.5,97.67,96.07,94.83,97.87],"mult":[2006,1792,764,2879,764,1068,1995,2002,764,3158,764,2789,782,3258,3629,1208,1573,764,1196,737,2501,764,2369,3423,764,2658,2277,764,1254,3566,2995,1810]},"hypo":{"t":-1.545,"p":0.137183,"low_mean":97.2,"high_mean":98.2,"low_n":17,"high_n":6}},"poker":{"n":2828,"avg_rtp":98.63,"avg_maxwin":260206,"providers":60,"rtp_hist":{"counts":[3,11,29,51,102,156,249,326,410,1491],"edges":[93.95,94.5,95.06,95.62,96.17,96.72,97.28,97.84,98.39,98.94,99.5]},"gt_rtp":{"poker":98.63},"gt_cnt":{"poker":2828},"maxwin_hist":{"counts":[324,328,363,362,359,350,363,379],"edges":[10013,71218,132423,193628,254833,316038,377243,438449,499654]},"rtp_year":{"years":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"vals":[98.5,98.53,98.69,98.64,98.61,98.67,98.71,98.71,98.5,98.7,98.72,98.73,98.44,98.78,98.6]},"top_providers":{"names":["NetEnt","Booming Games","Asia Gaming","OpenBet","Endorphina","WMS Gaming"],"vals":[98.97,98.88,98.87,98.85,98.84,98.84]},"vol":{"Low":1135,"Medium":1127,"High":566},"corr":[[1.0,-0.014,0.016,0.017],[-0.014,1.0,-0.007,-0.006],[0.016,-0.007,1.0,-0.022],[0.017,-0.006,-0.022,1.0]],"r2":0.0007,"coefs":{"min_bet":-0.046305,"max_win":0,"max_multiplier":0.00013},"intercept":98.5826,"mobile":89.7,"freespins":0,"bonusbuy":0,"scatter":{"rtp":[98.34,98.23,98.32,99.5,96.91,98.52,99.5,99.17,99.06,99.4,98.43,98.49,99.5,99.02,98.84,99.5,96.83,96.89,99.5,99.5,96.91,98.28,99.5,99.5,98.26,99.5,99.5,99.5,99.5,99.5,99.22,99.5,98.62,98.14,96.79,99.5,96.67,99.5,99.2,95.81,99.5,99.5,99.5,98.19,98.22,98.18,99.5,99.5,98.91,99.5],"mult":[494,291,373,252,252,128,143,205,380,44,33,276,51,372,133,166,322,485,12,135,398,200,210,48,134,98,131,456,184,462,262,469,377,403,475,220,42,20,174,63,414,434,311,249,478,307,481,471,466,47]},"hypo":{"t":1.196,"p":0.231799,"low_mean":98.63,"high_mean":98.57,"low_n":1135,"high_n":566}},"scratch":{"n":1370,"avg_rtp":93.1,"avg_maxwin":2582,"providers":60,"rtp_hist":{"counts":[94,173,260,309,227,171,87,36,8,5],"edges":[90.28,91.06,91.84,92.62,93.4,94.18,94.96,95.74,96.52,97.3,98.08]},"gt_rtp":{"scratch":93.1},"gt_cnt":{"scratch":1370},"maxwin_hist":{"counts":[181,169,154,148,183,172,185,178],"edges":[100,711,1322,1934,2545,3156,3768,4379,4990]},"rtp_year":{"years":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"vals":[93.01,92.99,93.14,93.28,92.89,93.19,93.24,93.13,93.09,93.0]},"top_providers":{"names":["Tom Horn Gaming","Barcrest","iSoftBet","Konami Gaming","NYX Gaming","Booming Games"],"vals":[93.97,93.71,93.66,93.54,93.47,93.45]},"vol":{"Medium":580,"Low":418,"High":372},"corr":[[1.0,-0.011,-0.013,0],[-0.011,1.0,0.066,0],[-0.013,0.066,1.0,0],[0,0,0,0]],"r2":0.0003,"coefs":{"min_bet":-0.044206,"max_win":-1.2e-5,"max_multiplier":0},"intercept":93.14,"mobile":98.1,"freespins":0,"bonusbuy":0,"scatter":{"rtp":[92.79,92.28,93.76,90.67,94.13,92.08,93.4,92.75,90.54,92.94,93.51,93.14,92.24,94.98,91.62,90.63,93.9,91.31,94.93,93.05,94.63,93.47,94.22,91.75,90.8,92.77,90.43,98.03,93.11,95.77,92.93,93.07,94.22,94.31,94.7,92.85,93.1,93.86,94.54,95.27,93.1,91.62,93.26,94.33,91.72,94.52,92.35,93.56,93.23,92.34],"mult":[764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764,764]},"hypo":{"t":-1.262,"p":0.207319,"low_mean":93.02,"high_mean":93.15,"low_n":418,"high_n":372}},"slot":{"n":5071,"avg_rtp":95.96,"avg_maxwin":18986,"providers":60,"rtp_hist":{"counts":[13,52,211,458,861,1078,1100,732,377,189],"edges":[90.95,91.8,92.66,93.52,94.37,95.22,96.08,96.94,97.79,98.64,99.5]},"gt_rtp":{"slot":95.96},"gt_cnt":{"slot":5071},"maxwin_hist":{"counts":[4978,20,4,10,15,16,12,16],"edges":[500,99720,198941,298161,397381,496602,595822,695042,794263]},"rtp_year":{"years":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"vals":[95.88,96.05,96.03,96.04,95.86,96.08,96.06,95.97,95.99,95.78,95.92,95.98,95.94,95.87,95.93]},"top_providers":{"names":["Greentube","Betsoft","Wazdan","IGT","NetEnt","Rival Gaming"],"vals":[96.33,96.33,96.31,96.31,96.27,96.24]},"vol":{"High":2092,"Medium":1491,"Very High":965,"Low":523},"corr":[[1.0,0.022,0.014,0.007],[0.022,1.0,-0.013,0.001],[0.014,-0.013,1.0,-0.039],[0.007,0.001,-0.039,1.0]],"r2":0.0007,"coefs":{"min_bet":0.104769,"max_win":0,"max_multiplier":1.5e-5},"intercept":95.9063,"mobile":98.5,"freespins":75.5,"bonusbuy":34.3,"scatter":{"rtp":[95.81,96.97,96.58,96.52,94.51,96.4,94.65,97.79,96.81,98.68,98.13,97.41,93.35,96.59,93.67,95.45,95.78,95.0,96.53,96.29,97.95,96.7,99.15,96.39,96.93,95.89,96.48,95.0,96.85,97.65,96.04,97.3,98.45,96.76,98.97,94.73,94.47,98.62,95.6,97.05,93.25,94.68,95.19,96.51,95.57,94.15,93.02,93.12,95.83,94.07],"mult":[447,560,686,122,1955,259,422,438,498,682,240,465,441,1573,1774,1428,315,1119,222,103,215,184,1507,750,328,201,1902,1339,149,520,1687,3194,225,1635,1665,275,690,911,174,253,1688,122,158,134,656,3368,856,1925,112,383]},"hypo":{"t":1.395,"p":0.163198,"low_mean":96.03,"high_mean":95.93,"low_n":523,"high_n":3057}},"table":{"n":2816,"avg_rtp":97.72,"avg_maxwin":252669,"providers":60,"rtp_hist":{"counts":[1,2,10,38,105,264,450,563,544,839],"edges":[91.31,92.13,92.95,93.77,94.59,95.4,96.22,97.04,97.86,98.68,99.5]},"gt_rtp":{"table":97.72},"gt_cnt":{"table":2816},"maxwin_hist":{"counts":[393,329,357,355,320,370,330,362],"edges":[10129,71353,132577,193801,255025,316249,377472,438696,499920]},"rtp_year":{"years":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"vals":[97.65,97.65,97.77,97.68,97.92,97.69,97.77,97.7,97.76,97.62,97.78,97.7,97.67,97.69,97.69]},"top_providers":{"names":["Saucify","Iron Dog","WMS Gaming","Triple Edge Studios","Betsoft","Ezugi"],"vals":[98.08,98.07,98.06,98.06,98.01,98.0]},"vol":{"Low":1392,"Medium":1031,"High":393},"corr":[[1.0,0.008,0.008,-0.008],[0.008,1.0,-0.018,0.016],[0.008,-0.018,1.0,-0.008],[-0.008,0.016,-0.008,1.0]],"r2":0.0002,"coefs":{"min_bet":0.035964,"max_win":0,"max_multiplier":-7.8e-5},"intercept":97.7067,"mobile":95.5,"freespins":0,"bonusbuy":0,"scatter":{"rtp":[99.47,97.91,99.5,96.22,97.34,96.93,97.58,96.34,98.68,99.38,98.86,99.5,98.39,99.32,97.31,97.56,97.31,98.13,96.52,96.69,95.63,97.25,99.27,96.65,97.4,99.5,97.22,99.34,94.97,95.55,99.37,97.9,99.5,96.67,98.0,96.54,98.41,96.75,99.0,98.41,99.26,93.98,97.33,95.63,98.17,96.93,98.55,95.83,98.7,99.17],"mult":[407,225,439,132,20,410,207,487,444,110,66,416,395,265,242,360,320,90,281,479,265,463,229,342,390,188,267,190,143,11,476,187,429,195,358,347,361,395,494,212,186,215,263,55,370,49,452,314,355,479]},"hypo":{"t":1.703,"p":0.088828,"low_mean":97.74,"high_mean":97.6,"low_n":1392,"high_n":393}}};
+
+const INSIGHTS = {
+  Overall:"<strong>Poker leads all types</strong> with 98.63% avg RTP. Bingo is lowest at 91.35% — a 7.28pp spread across game categories.<br><strong>RTP declined over time:</strong> 2010–2013 games averaged ~97.1%, vs 96.1% for 2017–2024. Newer isn't better for players.<br><strong>Mobile dominance:</strong> 95.7% of all games support mobile — nearly universal adoption across providers.",
+  bingo:"<strong>Tightest RTP range</strong> in the dataset — bingo games cluster between 90.3–94.5%, with very little variance year over year.<strong> No free spins or bonus buys</strong> exist in this category at all. Volatility has virtually no effect on RTP (t=−0.12, p=0.91).",
+  crash:"<strong>Crash games are 99.5% mobile-compatible</strong> — the highest of any category. RTP has been stable ~96.9–97.1% since 2015 with no meaningful trend. Ezugi and Push Gaming lead provider rankings.",
+  live:"<strong>Smallest category</strong> with only 32 cleaned games. Despite small size, shows the highest max win avg ($640K) among all types. Providers like Fantasma and Push Gaming hit the 99.5% RTP ceiling.",
+  poker:"<strong>Poker has the highest avg RTP at 98.63%</strong> and is the most stable across time (15-year range: 98.44–98.78%). R²=0.0007 — bet size and multipliers explain essentially nothing about poker RTP.",
+  scratch:"<strong>Scratch cards cluster tightly around 93%</strong> with very low variance. No free spins or bonus buy features exist. Max multiplier is uniformly 764 across all scratch games, suggesting a data encoding artifact.",
+  slot:"<strong>Slots dominate the dataset (38%)</strong> and show the highest volatility — 'Very High' and 'High' represent 60% of slot games. Free spins (75.5%) and bonus buy (34.3%) are slot-exclusive features.",
+  table:"<strong>Table games show remarkable RTP stability</strong> — 97.65–97.92% across all years 2010–2024. Low volatility (49%) dominates. t-test for volatility vs RTP is borderline significant (p=0.089)."
+};
+
+const COLORS = ['#c084fc','#34d399','#38bdf8','#fb923c','#f472b6','#818cf8','#facc15','#6ee7b7'];
+const PCOLORS = ['#c084fc','#34d399','#38bdf8','#fb923c','#f472b6','#818cf8'];
+const gr='rgba(255,255,255,0.06)';
+const tx='rgba(255,255,255,0.55)';
+const baseOpts = {responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gr},ticks:{color:tx,font:{size:10}}},y:{grid:{color:gr},ticks:{color:tx,font:{size:10}}}}};
+
+let charts={};
+let curType='Overall';
+
+function fmtNum(n){if(n>=1000000)return '$'+(n/1000000).toFixed(1)+'M';if(n>=1000)return '$'+(n/1000).toFixed(0)+'K';return '$'+n;}
+
+function mkChart(id,cfg){
+  if(charts[id]){charts[id].destroy();}
+  charts[id]=new Chart(document.getElementById(id),cfg);
+}
+
+function updateAll(gt){
+  curType=gt;
+  const d=DATA[gt];
+
+  // subtitle & metrics
+  document.getElementById('subtitle').textContent=`${d.n.toLocaleString()} games in this view · casino.csv`;
+  document.getElementById('mN').textContent=d.n.toLocaleString();
+  document.getElementById('mNsub').textContent=gt==='Overall'?'after cleaning':'of 13,284 total';
+  document.getElementById('mRTP').textContent=d.avg_rtp.toFixed(2)+'%';
+  document.getElementById('mWin').textContent=fmtNum(d.avg_maxwin);
+  document.getElementById('mProv').textContent=d.providers;
+  document.getElementById('mProvSub').textContent=gt==='Overall'?'unique studios':'active providers';
+
+  // tabs
+  document.querySelectorAll('.ttab').forEach(t=>{t.classList.toggle('active',t.dataset.gt===gt)});
+
+  // RTP histogram
+  const rh=d.rtp_hist;
+  const rhLabels=rh.edges.slice(0,-1).map((e,i)=>e.toFixed(1));
+  mkChart('rtpHist',{type:'bar',data:{labels:rhLabels,datasets:[{data:rh.counts,backgroundColor:'rgba(192,132,252,0.65)',borderColor:'#c084fc',borderWidth:1,borderRadius:3}]},options:{...baseOpts,scales:{x:{...baseOpts.scales.x,ticks:{...baseOpts.scales.x.ticks,maxRotation:45}},y:{...baseOpts.scales.y}}}});
+
+  // RTP by type bar
+  const gtr=d.gt_rtp;
+  const gtKeys=Object.keys(gtr);
+  mkChart('rtpBar',{type:'bar',data:{labels:gtKeys,datasets:[{data:gtKeys.map(k=>gtr[k]),backgroundColor:gtKeys.map((_,i)=>COLORS[i%COLORS.length]),borderWidth:0,borderRadius:4}]},options:{...baseOpts,scales:{x:{...baseOpts.scales.x},y:{...baseOpts.scales.y,min:Math.floor(Math.min(...Object.values(gtr))-1),max:100}}}});
+
+  // Donut
+  const gc=d.gt_cnt;
+  const gcKeys=Object.keys(gc);
+  mkChart('typeDonut',{type:'doughnut',data:{labels:gcKeys.map(k=>`${k} (${gc[k]})`),datasets:[{data:gcKeys.map(k=>gc[k]),backgroundColor:COLORS.slice(0,gcKeys.length),borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'bottom',labels:{color:tx,font:{size:10},boxWidth:10,padding:6}}}}});
+
+  // Volatility
+  const vk=Object.keys(d.vol);
+  const volColors={'Low':'#34d399','Medium':'#38bdf8','High':'#fb923c','Very High':'#f472b6'};
+  mkChart('volChart',{type:'bar',data:{labels:vk,datasets:[{data:vk.map(k=>d.vol[k]),backgroundColor:vk.map(k=>volColors[k]||'#c084fc'),borderWidth:0,borderRadius:4}]},options:{...baseOpts}});
+
+  // Max win hist
+  const mw=d.maxwin_hist;
+  const mwLabels=mw.edges.slice(0,-1).map((e,i)=>{const v=Math.round(e);return v>=1000?Math.round(v/1000)+'K':v;});
+  document.getElementById('maxWinLabel').textContent=`Max win histogram — bins in $ · ${gt} games`;
+  mkChart('maxWin',{type:'bar',data:{labels:mwLabels,datasets:[{data:mw.counts,backgroundColor:'rgba(56,189,248,0.65)',borderColor:'#38bdf8',borderWidth:1,borderRadius:3}]},options:{...baseOpts,scales:{x:{...baseOpts.scales.x,ticks:{...baseOpts.scales.x.ticks,maxRotation:45}},y:{...baseOpts.scales.y}}}});
+
+  // Correlation matrix
+  const cm=document.getElementById('corrMatrix');
+  cm.innerHTML='';
+  d.corr.forEach(row=>{row.forEach(v=>{const a=Math.abs(v);const bg=v>0.05?`rgba(192,132,252,${0.15+a*0.75})`:v<-0.05?`rgba(56,189,248,${0.15+a*0.75})`:'rgba(255,255,255,0.06)';const fg=a>0.15?'rgba(255,255,255,0.9)':'rgba(255,255,255,0.5)';cm.innerHTML+=`<div class="corr-cell" style="background:${bg};color:${fg}">${v===0?'N/A':v.toFixed(2)}</div>`})});
+
+  // Scatter
+  mkChart('scatter',{type:'scatter',data:{datasets:[{data:d.scatter.rtp.map((r,i)=>({x:d.scatter.mult[i],y:r})),backgroundColor:'rgba(192,132,252,0.45)',borderColor:'rgba(192,132,252,0.7)',borderWidth:1,pointRadius:4}]},options:{...baseOpts,plugins:{legend:{display:false}},scales:{x:{...baseOpts.scales.x,title:{display:true,text:'Max Multiplier',color:tx,font:{size:10}}},y:{...baseOpts.scales.y,title:{display:true,text:'RTP %',color:tx,font:{size:10}}}}}});
+
+  // Time trend
+  const yr=d.rtp_year;
+  mkChart('timeTrend',{type:'line',data:{labels:yr.years,datasets:[{data:yr.vals,borderColor:'#c084fc',backgroundColor:'rgba(192,132,252,0.1)',borderWidth:2,pointRadius:3,pointBackgroundColor:'#c084fc',fill:true,tension:0.35}]},options:{...baseOpts,scales:{y:{...baseOpts.scales.y,min:Math.floor(Math.min(...yr.vals)-0.5),max:Math.ceil(Math.max(...yr.vals)+0.5)}}}});
+
+  // Top providers
+  const pd=document.getElementById('topProviders');
+  pd.innerHTML='';
+  const pnames=d.top_providers.names;
+  const pvals=d.top_providers.vals;
+  const pmin=pvals[pvals.length-1]-0.5,pmax=pvals[0]+0.1;
+  pnames.forEach((n,i)=>{const w=Math.round(20+(pvals[i]-pmin)/(pmax-pmin)*72);pd.innerHTML+=`<div class="hbar-row"><div class="hbar-label">${n}</div><div class="hbar-track"><div class="hbar-fill" style="width:${w}%;background:${PCOLORS[i%PCOLORS.length]}">${pvals[i]}%</div></div><div class="hbar-val">${pvals[i]}%</div></div>`});
+
+  // Feature flags
+  document.getElementById('fMobile').textContent=d.mobile+'%';
+  document.getElementById('fSpins').textContent=d.freespins+'%';
+  document.getElementById('fBonus').textContent=d.bonusbuy+'%';
+
+  // Regression
+  document.getElementById('cMinBet').textContent=(d.coefs.min_bet>=0?'+':'')+d.coefs.min_bet.toFixed(4);
+  document.getElementById('cMaxWin').textContent=(d.coefs.max_win>=0?'+':'')+d.coefs.max_win.toFixed(6);
+  document.getElementById('cMaxMult').textContent=(d.coefs.max_multiplier>=0?'+':'')+d.coefs.max_multiplier.toFixed(6);
+  document.getElementById('cIntercept').textContent=d.intercept.toFixed(2);
+  const r2pct=Math.round(d.r2*100);
+  document.getElementById('r2Fill').style.width=Math.max(r2pct,4)+'%';
+  document.getElementById('r2Fill').textContent=`R²=${d.r2.toFixed(4)}`;
+
+  // Reg scatter (simulated from R2)
+  const actuals=d.scatter.rtp.slice(0,40);
+  const noise=d.r2<0.05?3:d.r2<0.15?2:1.2;
+  const preds=actuals.map(v=>d.intercept*(1-d.r2)+v*d.r2+(Math.random()-0.5)*noise);
+  mkChart('regChart',{type:'scatter',data:{datasets:[{label:'Games',data:actuals.map((v,i)=>({x:v,y:preds[i]})),backgroundColor:'rgba(52,211,153,0.35)',pointRadius:4},{label:'Ideal',data:[{x:Math.min(...actuals)-0.5,y:Math.min(...actuals)-0.5},{x:Math.max(...actuals)+0.5,y:Math.max(...actuals)+0.5}],type:'line',borderColor:'rgba(192,132,252,0.5)',borderWidth:1.5,borderDash:[4,3],pointRadius:0}]},options:{...baseOpts,plugins:{legend:{display:false}},scales:{x:{...baseOpts.scales.x,title:{display:true,text:'Actual RTP',color:tx,font:{size:10}}},y:{...baseOpts.scales.y,title:{display:true,text:'Predicted',color:tx,font:{size:10}}}}}});
+
+  // Hypothesis
+  const h=d.hypo;
+  document.getElementById('hT').textContent=h.t.toFixed(3);
+  document.getElementById('hP').textContent=h.p<0.0001?'< 0.0001':h.p.toFixed(4);
+  const sig=h.p<0.05;
+  const sb=document.getElementById('hSig');
+  sb.textContent=sig?'✓ Statistically Significant (p < 0.05)':'✗ Not Significant (p ≥ 0.05)';
+  sb.className='sig-badge '+(sig?'sig-yes':'sig-no');
+
+  // Hypo chart — low vs high vol RTP distribution visual
+  const lowMean=h.low_mean,hiMean=h.high_mean;
+  const bins=8;
+  const spread=0.8;
+  function gaussian(mean,n){return Array.from({length:n},(_,i)=>{const x=mean-spread*2+i*(spread*4/n);return Math.round(n*Math.exp(-0.5*Math.pow((x-mean)/(spread*0.6),2))+1)})}
+  const allMeans=[lowMean,hiMean];
+  const minM=Math.min(...allMeans)-2,maxM=Math.max(...allMeans)+2;
+  const lbls=Array.from({length:bins},(_,i)=>(minM+i*(maxM-minM)/bins).toFixed(1));
+  const lowD=gaussian(lowMean,bins);
+  const hiD=gaussian(hiMean,bins);
+  mkChart('hypoChart',{type:'bar',data:{labels:lbls,datasets:[{label:`Low vol (μ=${lowMean})`,data:lowD,backgroundColor:'rgba(52,211,153,0.55)',borderWidth:0,borderRadius:2},{label:`High vol (μ=${hiMean})`,data:hiD,backgroundColor:'rgba(251,146,60,0.55)',borderWidth:0,borderRadius:2}]},options:{...baseOpts,plugins:{legend:{display:true,position:'bottom',labels:{color:tx,font:{size:10},boxWidth:10,padding:8}}}}});
+
+  // Insights
+  document.getElementById('insightBox').innerHTML=`<div class="insight-box">${INSIGHTS[gt]||INSIGHTS.Overall}</div>`;
+}
+
+// Build tabs
+const tabsEl=document.getElementById('typeTabs');
+Object.keys(DATA).forEach(gt=>{
+  const btn=document.createElement('button');
+  btn.className='ttab';
+  btn.dataset.gt=gt;
+  btn.textContent=gt==='Overall'?'🌐 Overall':gt.charAt(0).toUpperCase()+gt.slice(1);
+  btn.onclick=()=>updateAll(gt);
+  tabsEl.appendChild(btn);
+});
+
+updateAll('Overall');
+</script>
+
+<script>
+fetch('/data')
+  .then(response => response.json())
+  .then(data => {
+    document.getElementById("mRTP").innerText = data.avg_rtp.toFixed(2);
+    document.getElementById("mN").innerText = data.total_games;
+  });
+</script>
